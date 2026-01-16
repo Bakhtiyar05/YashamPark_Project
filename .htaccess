@@ -1,0 +1,15 @@
+RewriteEngine On
+
+Options -Indexes
+
+RewriteRule ^sitemap.xml$ sitemap.php
+
+# General rewrite rules
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-l
+RewriteCond %{HTTP_USER_AGENT} ^Link [NC,OR]
+
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+
+
